@@ -33,139 +33,81 @@ jobs:
 
   strategy:
     matrix:
-      clang [macOS 14]:
-        imageName: 'macOS-14'
+      clang [macOS 26]:
+        imageName: 'macOS-26'
         SELECTED_CC: clang
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS="-Werror -Wconversion -Wno-sign-conversion"'
 
-      # clang-6 and newer compilers
-      clang-19 ASan [Ubuntu 22.04 Jammy]:
-        imageName: 'ubuntu-22.04'
-        UBUNTU_CODE_NAME: jammy
-        SOURCE_LINE: 'deb https://apt.llvm.org/$(UBUNTU_CODE_NAME)/ llvm-toolchain-$(UBUNTU_CODE_NAME)-19 main'
+      # clang-14 and newer compilers from the Ubuntu 24.04 archive
+      clang-19 ASan [Ubuntu 24.04 Noble]:
+        imageName: 'ubuntu-24.04'
         SELECTED_CC: clang-19
         PACKAGES: 'clang-19 llvm-19-dev libclang-common-19-dev libclang-rt-19-dev'
         COMMAND_LINE: 'make asan'
 
-      clang-19 MSan [Ubuntu 22.04 Jammy]:
-        imageName: 'ubuntu-22.04'
-        UBUNTU_CODE_NAME: jammy
-        SOURCE_LINE: 'deb https://apt.llvm.org/$(UBUNTU_CODE_NAME)/ llvm-toolchain-$(UBUNTU_CODE_NAME)-19 main'
+      clang-19 MSan [Ubuntu 24.04 Noble]:
+        imageName: 'ubuntu-24.04'
         SELECTED_CC: clang-19
         PACKAGES: 'clang-19 llvm-19-dev libclang-common-19-dev libclang-rt-19-dev'
         COMMAND_LINE: 'make msan'
 
-      clang-19 [Ubuntu 22.04 Jammy]:
-        imageName: 'ubuntu-22.04'
-        UBUNTU_CODE_NAME: jammy
-        SOURCE_LINE: 'deb https://apt.llvm.org/$(UBUNTU_CODE_NAME)/ llvm-toolchain-$(UBUNTU_CODE_NAME)-19 main'
+      clang-19 [Ubuntu 24.04 Noble]:
+        imageName: 'ubuntu-24.04'
         SELECTED_CC: clang-19
         PACKAGES: 'clang-19 llvm-19-dev'
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
-      clang-18 [Ubuntu 22.04 Jammy]:
-        imageName: 'ubuntu-22.04'
-        UBUNTU_CODE_NAME: jammy
-        SOURCE_LINE: 'deb https://apt.llvm.org/$(UBUNTU_CODE_NAME)/ llvm-toolchain-$(UBUNTU_CODE_NAME)-18 main'
+      clang-18 [Ubuntu 24.04 Noble]:
+        imageName: 'ubuntu-24.04'
         SELECTED_CC: clang-18
         PACKAGES: 'clang-18 llvm-18-dev'
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
-      clang-17 [Ubuntu 22.04 Jammy]:
-        imageName: 'ubuntu-22.04'
-        UBUNTU_CODE_NAME: jammy
-        SOURCE_LINE: 'deb https://apt.llvm.org/$(UBUNTU_CODE_NAME)/ llvm-toolchain-$(UBUNTU_CODE_NAME)-17 main'
+      clang-17 [Ubuntu 24.04 Noble]:
+        imageName: 'ubuntu-24.04'
         SELECTED_CC: clang-17
         PACKAGES: 'clang-17 llvm-17-dev'
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
-      clang-16 [Ubuntu 22.04 Jammy]:
-        imageName: 'ubuntu-22.04'
-        UBUNTU_CODE_NAME: jammy
-        SOURCE_LINE: 'deb https://apt.llvm.org/$(UBUNTU_CODE_NAME)/ llvm-toolchain-$(UBUNTU_CODE_NAME)-16 main'
+      clang-16 [Ubuntu 24.04 Noble]:
+        imageName: 'ubuntu-24.04'
         SELECTED_CC: clang-16
         PACKAGES: 'clang-16 llvm-16-dev'
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
-      clang-15 [Ubuntu 22.04 Jammy]:
-        imageName: 'ubuntu-22.04'
-        UBUNTU_CODE_NAME: jammy
-        SOURCE_LINE: 'deb https://apt.llvm.org/$(UBUNTU_CODE_NAME)/ llvm-toolchain-$(UBUNTU_CODE_NAME)-15 main'
+      clang-15 [Ubuntu 24.04 Noble]:
+        imageName: 'ubuntu-24.04'
         SELECTED_CC: clang-15
         PACKAGES: 'clang-15 llvm-15-dev'
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
-      clang-14 [Ubuntu 22.04 Jammy]:
-        imageName: 'ubuntu-22.04'
-        UBUNTU_CODE_NAME: jammy
-        SOURCE_LINE: 'deb https://apt.llvm.org/$(UBUNTU_CODE_NAME)/ llvm-toolchain-$(UBUNTU_CODE_NAME)-14 main'
+      clang-14 [Ubuntu 24.04 Noble]:
+        imageName: 'ubuntu-24.04'
         SELECTED_CC: clang-14
         PACKAGES: 'clang-14 llvm-14-dev'
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
+      # clang-11 to clang-13 are available only on Ubuntu 22.04 (image deprecated, removal scheduled for April 2027)
       clang-13 [Ubuntu 22.04 Jammy]:
         imageName: 'ubuntu-22.04'
-        UBUNTU_CODE_NAME: jammy
-        SOURCE_LINE: 'deb https://apt.llvm.org/$(UBUNTU_CODE_NAME)/ llvm-toolchain-$(UBUNTU_CODE_NAME)-13 main'
         SELECTED_CC: clang-13
         PACKAGES: 'clang-13 llvm-13-dev'
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
-      clang-12 [Ubuntu 20.04 Focal]:
-        imageName: 'ubuntu-20.04'
-        UBUNTU_CODE_NAME: focal
-        SOURCE_LINE: 'deb https://apt.llvm.org/$(UBUNTU_CODE_NAME)/ llvm-toolchain-$(UBUNTU_CODE_NAME)-12 main'
+      clang-12 [Ubuntu 22.04 Jammy]:
+        imageName: 'ubuntu-22.04'
         SELECTED_CC: clang-12
         PACKAGES: 'clang-12 llvm-12-dev'
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
-      clang-11 [Ubuntu 20.04 Focal]:
-        imageName: 'ubuntu-20.04'
-        UBUNTU_CODE_NAME: focal
-        SOURCE_LINE: 'deb https://apt.llvm.org/$(UBUNTU_CODE_NAME)/ llvm-toolchain-$(UBUNTU_CODE_NAME)-11 main'
+      clang-11 [Ubuntu 22.04 Jammy]:
+        imageName: 'ubuntu-22.04'
         SELECTED_CC: clang-11
         PACKAGES: 'clang-11 llvm-11-dev'
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
-      clang-10 [Ubuntu 20.04 Focal]:
-        imageName: 'ubuntu-20.04'
-        UBUNTU_CODE_NAME: focal
-        SOURCE_LINE: 'deb https://apt.llvm.org/$(UBUNTU_CODE_NAME)/ llvm-toolchain-$(UBUNTU_CODE_NAME)-10 main'
-        SELECTED_CC: clang-10
-        PACKAGES: 'clang-10 llvm-10-dev'
-        COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
-      clang-9 [Ubuntu 20.04 Focal]:
-        imageName: 'ubuntu-20.04'
-        UBUNTU_CODE_NAME: focal
-        SOURCE_LINE: 'deb https://apt.llvm.org/$(UBUNTU_CODE_NAME)/ llvm-toolchain-$(UBUNTU_CODE_NAME)-9 main'
-        SELECTED_CC: clang-9
-        PACKAGES: 'clang-9 llvm-9-dev'
-        COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
-
-      clang-8 [Ubuntu 20.04 Focal]:
-        imageName: 'ubuntu-20.04'
-        UBUNTU_CODE_NAME: focal
-        SELECTED_CC: clang-8
-        PACKAGES: 'clang-8 llvm-8-dev'
-        COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
-
-      clang-7 [Ubuntu 20.04 Focal]:
-        imageName: 'ubuntu-20.04'
-        UBUNTU_CODE_NAME: focal
-        SELECTED_CC: clang-7
-        PACKAGES: 'clang-7 llvm-7-dev'
-        COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
-
-      clang-6 [Ubuntu 20.04 Focal]:
-        imageName: 'ubuntu-20.04'
-        UBUNTU_CODE_NAME: focal
-        SELECTED_CC: clang-6.0
-        PACKAGES: 'clang-6.0 llvm-6.0-dev'
-        COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
-
-
-      # gcc-7 and newer compilers
+      # gcc-9 and newer compilers from the Ubuntu 24.04 archive
       gcc-14 x86 64-bit - misc tests [Ubuntu 24.04 Noble]:
         imageName: 'ubuntu-24.04'
         SELECTED_CC: gcc-14
@@ -184,46 +126,34 @@ jobs:
         PACKAGES: 'gcc-14 gcc-14-multilib gcc-multilib'
         COMMAND_LINE: 'make -C tests test-lizardc32 test-fullbench32 test-frametest32 test-fuzzer32 MOREFLAGS=-Werror'
 
-      gcc-13 [Ubuntu 22.04 Jammy]:
-        imageName: 'ubuntu-22.04'
+      gcc-13 [Ubuntu 24.04 Noble]:
+        imageName: 'ubuntu-24.04'
         SELECTED_CC: gcc-13
         PACKAGES: 'gcc-13'
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
-      gcc-12 [Ubuntu 22.04 Jammy]:
-        imageName: 'ubuntu-22.04'
+      gcc-12 [Ubuntu 24.04 Noble]:
+        imageName: 'ubuntu-24.04'
         SELECTED_CC: gcc-12
         PACKAGES: 'gcc-12'
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
-      gcc-11 [Ubuntu 20.04 Focal]:
-        imageName: 'ubuntu-20.04'
+      gcc-11 [Ubuntu 24.04 Noble]:
+        imageName: 'ubuntu-24.04'
         SELECTED_CC: gcc-11
         PACKAGES: 'gcc-11'
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
-      gcc-10 [Ubuntu 20.04 Focal]:
-        imageName: 'ubuntu-20.04'
+      gcc-10 [Ubuntu 24.04 Noble]:
+        imageName: 'ubuntu-24.04'
         SELECTED_CC: gcc-10
         PACKAGES: 'gcc-10'
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
-      gcc-9 [Ubuntu 20.04 Focal]:
-        imageName: 'ubuntu-20.04'
+      gcc-9 [Ubuntu 24.04 Noble]:
+        imageName: 'ubuntu-24.04'
         SELECTED_CC: gcc-9
         PACKAGES: 'gcc-9'
-        COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
-
-      gcc-8 [Ubuntu 20.04 Focal]:
-        imageName: 'ubuntu-20.04'
-        SELECTED_CC: gcc-8
-        PACKAGES: 'gcc-8'
-        COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
-
-      gcc-7 [Ubuntu 20.04 Focal]:
-        imageName: 'ubuntu-20.04'
-        SELECTED_CC: gcc-7
-        PACKAGES: 'gcc-7'
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
       gcc ARM 64-bit [Ubuntu 24.04 Noble]:
@@ -262,23 +192,17 @@ jobs:
       pwd
       ls -l
 
-      echo SELECTED_CC=$SELECTED_CC imageName=$(imageName) OS_NAME=$OS_NAME SOURCE_LINE=$SOURCE_LINE
-      echo --- Configure required LLVM and Ubuntu Toolchain repositories
-      if [[ "$SOURCE_LINE" != "" ]]; then
-        curl -sSL "http://apt.llvm.org/llvm-snapshot.gpg.key" | sudo -E apt-key add -
-        echo "$SOURCE_LINE" | sudo tee -a /etc/apt/sources.list > /dev/null
-      fi
+      echo SELECTED_CC=$SELECTED_CC imageName=$(imageName) OS_NAME=$OS_NAME
 
       echo --- Update list of packages and download dependencies
       if [[ "$OS_NAME" == "Linux" ]]; then
-        sudo -E apt-add-repository -y "ppa:ubuntu-toolchain-r/test"
-        sudo -E apt-get -yq update >> ~/apt-get-update.log 2>&1
+        sudo -E apt-get -yq update >> ~/apt-get-update.log 2>&1 || { cat ~/apt-get-update.log; exit 1; }
 
         echo Instaling PACKAGES=$PACKAGES
         PACKAGES="$(eval echo $PACKAGES)"
         echo Instaling PACKAGES=$PACKAGES
 
-        sudo -E apt-get -yq --no-install-suggests --no-install-recommends --allow-unauthenticated install $PACKAGES ccache
+        sudo -E apt-get -yq --no-install-suggests --no-install-recommends --allow-unauthenticated install $PACKAGES ccache || exit 1
 
         if [[ "$(Compiler)" == "clang" ]]; then
           REAL_COMPILER_VER=`$SELECTED_CC --version | grep -o "clang version.*" | awk '{print $3}'`
@@ -288,7 +212,7 @@ jobs:
       else
          REAL_COMPILER_VER=`$SELECTED_CC --version | grep -o "clang version.*" | awk '{print $3}'`
          brew update
-         brew install ccache
+         brew install ccache || exit 1
       fi
 
       UPDATE_TIME=$SECONDS
