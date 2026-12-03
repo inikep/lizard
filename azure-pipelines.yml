@@ -209,10 +209,10 @@ jobs:
         else
           REAL_COMPILER_VER=`$SELECTED_CC --version | head -1 | awk '{print $4}'`
         fi
+        echo "##vso[task.setvariable variable=COMPILER_LAUNCHER]ccache"
       else
+         # No ccache on macOS: Homebrew has no bottles for Intel macOS and builds ccache's dependencies (LLVM) from source
          REAL_COMPILER_VER=`$SELECTED_CC --version | grep -o "clang version.*" | awk '{print $3}'`
-         brew update
-         brew install ccache || exit 1
       fi
 
       UPDATE_TIME=$SECONDS
@@ -244,9 +244,11 @@ jobs:
   - script: |
       echo "SELECTED_CC=$SELECTED_CC (`which $SELECTED_CC`) REAL_COMPILER_VER=$REAL_COMPILER_VER"
       $SELECTED_CC -v
-      ccache --version
-      ccache -p
-      ccache --zero-stats
+      if [[ -n "$COMPILER_LAUNCHER" ]]; then
+        ccache --version
+        ccache -p
+        ccache --zero-stats
+      fi
       df -Th
       if [[ "$OS_NAME" == "Linux" ]]; then
         cat /proc/cpuinfo
@@ -257,8 +259,8 @@ jobs:
       echo SELECTED_CC=$SELECTED_CC REAL_COMPILER_VER=$REAL_COMPILER_VER imageName=$(imageName) OS_NAME=$OS_NAME
       df -Th
 
-      make -j2 CC="ccache $SELECTED_CC" MOREFLAGS=-Werror || exit 1
-      ccache --show-stats
+      make -j2 CC="$COMPILER_LAUNCHER $SELECTED_CC" MOREFLAGS=-Werror || exit 1
+      if [[ -n "$COMPILER_LAUNCHER" ]]; then ccache --show-stats; fi
       echo -------------------------------------
       file ./programs/lizard
       $QEMU_INTERPRETER ./programs/lizard --version
@@ -274,7 +276,7 @@ jobs:
 
   - script: |
       echo COMMAND_LINE="$COMMAND_LINE"
-      export CC="ccache $SELECTED_CC"; sh -c "$COMMAND_LINE" || exit 1
+      export CC="$COMPILER_LAUNCHER $SELECTED_CC"; sh -c "$COMMAND_LINE" || exit 1
 
       RUN_TIME=$SECONDS
       echo --- Total time $(($RUN_TIME + $UPDATE_TIME + $BUILD_TIME)) seconds. Run time $RUN_TIME seconds. Build took $BUILD_TIME seconds. Packages updated in $UPDATE_TIME seconds.
