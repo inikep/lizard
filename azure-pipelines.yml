@@ -225,6 +225,7 @@ jobs:
 
   - task: Cache@2
     continueOnError: true
+    condition: and(succeeded(), ne(variables['Agent.OS'], 'Darwin'))   # no ccache on macOS
     inputs:
       key: '"ccache"| "$(PARENT_BRANCH)" | "$(imageName)-$(Compiler)-$(REAL_COMPILER_VER)" | "$(Build.SourceVersion)"'
       restoreKeys: '"ccache" | "$(PARENT_BRANCH)" | "$(imageName)-$(Compiler)-$(REAL_COMPILER_VER)"'
