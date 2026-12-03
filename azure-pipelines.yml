@@ -290,20 +290,20 @@ jobs:
 
 - job:
   pool:
-    vmImage: 'windows-latest'
+    vmImage: 'windows-2025-vs2026'
 
   strategy:
     matrix:
-      mingw32-gcc x86 32-bit [Windows]:
+      mingw32-gcc-16 x86 32-bit [Windows Server 2025]:
         toolchain: 'mingw32'
         arch: '32-bit'
         SELECTED_CC: gcc
-        ARCHIVE: https://github.com/niXman/mingw-builds-binaries/releases/download/14.2.0-rt_v12-rev1/i686-14.2.0-release-posix-dwarf-ucrt-rt_v12-rev1.7z
-      mingw64-gcc x86 64-bit [Windows]:
+        ARCHIVE: https://github.com/niXman/mingw-builds-binaries/releases/download/16.2.0-rt_v14-rev1/i686-16.2.0-release-posix-dwarf-ucrt-rt_v14-rev1.7z
+      mingw64-gcc-16 x86 64-bit [Windows Server 2025]:
         toolchain: 'mingw64'
         arch: '64-bit'
         SELECTED_CC: gcc
-        ARCHIVE: https://github.com/niXman/mingw-builds-binaries/releases/download/14.2.0-rt_v12-rev1/x86_64-14.2.0-release-posix-seh-ucrt-rt_v12-rev1.7z
+        ARCHIVE: https://github.com/niXman/mingw-builds-binaries/releases/download/16.2.0-rt_v14-rev1/x86_64-16.2.0-release-posix-seh-ucrt-rt_v14-rev1.7z
 
   steps:
   - powershell: |
@@ -344,23 +344,23 @@ jobs:
 
 - job:
   pool:
-    vmImage: 'windows-2022'
+    vmImage: 'windows-2025-vs2026'
 
   strategy:
     matrix:
-      Visual Studio 2019 / 2022 Release 64-bit [Windows Server 2022]:
+      Visual Studio 2019 / 2022 / 2026 Release 64-bit [Windows Server 2025]:
         buildConfiguration: 'Release'
         buildPlatform: 'x64'
 
-      Visual Studio 2019 / 2022 Release 32-bit [Windows Server 2022]:
+      Visual Studio 2019 / 2022 / 2026 Release 32-bit [Windows Server 2025]:
         buildConfiguration: 'Release'
         buildPlatform: 'Win32'
 
-      Visual Studio 2019 / 2022 Debug 64-bit [Windows Server 2022]:
+      Visual Studio 2019 / 2022 / 2026 Debug 64-bit [Windows Server 2025]:
         buildConfiguration: 'Debug'
         buildPlatform: 'x64'
 
-      Visual Studio 2019 / 2022 Debug 32-bit [Windows Server 2022]:
+      Visual Studio 2019 / 2022 / 2026 Debug 32-bit [Windows Server 2025]:
         buildConfiguration: 'Debug'
         buildPlatform: 'Win32'
 
@@ -380,6 +380,14 @@ jobs:
       configuration: '$(buildConfiguration)'
       msbuildArgs: '/t:Clean,Build /verbosity:minimal /p:PlatformToolset=v143'
     displayName: 'Build for platformToolset=v143 for $(buildPlatform) $(buildConfiguration)'
+
+  - task: VSBuild@1
+    inputs:
+      solution: 'visual\VS2010\lizard.sln'
+      platform: '$(buildPlatform)'
+      configuration: '$(buildConfiguration)'
+      msbuildArgs: '/t:Clean,Build /verbosity:minimal /p:PlatformToolset=v145'
+    displayName: 'Build for platformToolset=v145 for $(buildPlatform) $(buildConfiguration)'
 
   - script: |
       echo Running a build for $(buildPlatform) $(buildConfiguration)
