@@ -38,7 +38,28 @@ jobs:
         SELECTED_CC: clang
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS="-Werror -Wconversion -Wno-sign-conversion"'
 
-      # clang-14 and newer compilers from the Ubuntu 24.04 archive
+      # clang-23 from apt.llvm.org
+      clang-23 [Ubuntu 24.04 Noble]:
+        imageName: 'ubuntu-24.04'
+        LLVM_REPO: 23
+        SELECTED_CC: clang-23
+        PACKAGES: 'clang-23 llvm-23-dev'
+        COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
+
+      # clang-21 and clang-22 from the Ubuntu 26.04 archive
+      clang-22 [Ubuntu 26.04 Resolute]:
+        imageName: 'ubuntu-26.04'
+        SELECTED_CC: clang-22
+        PACKAGES: 'clang-22 llvm-22-dev'
+        COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
+
+      clang-21 [Ubuntu 26.04 Resolute]:
+        imageName: 'ubuntu-26.04'
+        SELECTED_CC: clang-21
+        PACKAGES: 'clang-21 llvm-21-dev'
+        COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
+
+      # clang-14 to clang-20 from the Ubuntu 24.04 archive
       clang-19 ASan [Ubuntu 24.04 Noble]:
         imageName: 'ubuntu-24.04'
         SELECTED_CC: clang-19
@@ -50,6 +71,12 @@ jobs:
         SELECTED_CC: clang-19
         PACKAGES: 'clang-19 llvm-19-dev libclang-common-19-dev libclang-rt-19-dev'
         COMMAND_LINE: 'make msan'
+
+      clang-20 [Ubuntu 24.04 Noble]:
+        imageName: 'ubuntu-24.04'
+        SELECTED_CC: clang-20
+        PACKAGES: 'clang-20 llvm-20-dev'
+        COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
       clang-19 [Ubuntu 24.04 Noble]:
         imageName: 'ubuntu-24.04'
@@ -107,7 +134,20 @@ jobs:
         COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
 
 
-      # gcc-9 and newer compilers from the Ubuntu 24.04 archive
+      # gcc-15 and gcc-16 from the Ubuntu 26.04 archive
+      gcc-16 [Ubuntu 26.04 Resolute]:
+        imageName: 'ubuntu-26.04'
+        SELECTED_CC: gcc-16
+        PACKAGES: 'gcc-16'
+        COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
+
+      gcc-15 [Ubuntu 26.04 Resolute]:
+        imageName: 'ubuntu-26.04'
+        SELECTED_CC: gcc-15
+        PACKAGES: 'gcc-15'
+        COMMAND_LINE: 'make -C tests test-lizard test-fullbench test-frametest test-fuzzer MOREFLAGS=-Werror'
+
+      # gcc-9 to gcc-14 from the Ubuntu 24.04 archive
       gcc-14 x86 64-bit - misc tests [Ubuntu 24.04 Noble]:
         imageName: 'ubuntu-24.04'
         SELECTED_CC: gcc-14
@@ -192,10 +232,15 @@ jobs:
       pwd
       ls -l
 
-      echo SELECTED_CC=$SELECTED_CC imageName=$(imageName) OS_NAME=$OS_NAME
+      echo SELECTED_CC=$SELECTED_CC imageName=$(imageName) OS_NAME=$OS_NAME LLVM_REPO=$LLVM_REPO
 
       echo --- Update list of packages and download dependencies
       if [[ "$OS_NAME" == "Linux" ]]; then
+        if [[ "$LLVM_REPO" != "" ]]; then
+          CODE_NAME=$(lsb_release -cs)
+          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc > /dev/null || exit 1
+          echo "deb http://apt.llvm.org/$CODE_NAME/ llvm-toolchain-$CODE_NAME-$LLVM_REPO main" | sudo tee /etc/apt/sources.list.d/llvm.list
+        fi
         sudo -E apt-get -yq update >> ~/apt-get-update.log 2>&1 || { cat ~/apt-get-update.log; exit 1; }
 
         echo Instaling PACKAGES=$PACKAGES
