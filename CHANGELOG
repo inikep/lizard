@@ -1,3 +1,10 @@
+Lizard v2.2 (Dec 3, 2026)
+- fixed buffer overflow in `Lizard_writeBlock()` when compressing a single byte (thanks to @hgarrereyn)
+- fixed undefined behavior in `Lizard_highbit32(0)` with gcc, clang and MSVC (thanks to @zqb-all)
+- moved Azure Pipelines testing to Ubuntu 22.04, 24.04 and 26.04, macOS 26 and Windows Server 2025
+- fixed compilation with clang 23
+- tested with gcc (versions 9 to 16), clang (versions 11 to 23), MinGW gcc 16.2 and Visual Studio 2019, 2022 and 2026
+
 Lizard v2.1 (Jan 26, 2025)
 - updated New Generation Entropy coders (FiniteStateEntropy) to 2024-03-10
 - fixed compilation issues with gcc (versions 7.5 to 14.2) and clang (versions 6.0 to 19)
